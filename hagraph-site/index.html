@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HaGraph Creations · Papeterie artisanale</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ===== HERO ===== */
+.hero{ position:relative; overflow:hidden; padding:34px 0 80px; }
+.hero-blush{ position:absolute; top:-220px; right:-160px; width:720px; height:720px; border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, var(--blush), transparent 66%); opacity:.85; z-index:0; }
+.hero-lotus{ position:absolute; left:-60px; bottom:-40px; width:240px; opacity:.06; z-index:0; }
+.hero-grid{ position:relative; z-index:2; display:grid; grid-template-columns:1.04fr 1fr; gap:48px; align-items:center;
+  max-width:1280px; margin:0 auto; padding:0 40px; min-height:76vh; }
+.hero-left h1{ font-size:clamp(3rem,5.2vw,5rem); line-height:1; margin:.18em 0 .04em; font-weight:500; }
+.hero-left h1 .it{ font-style:italic; font-weight:400; }
+.hero-script{ font-family:var(--script); font-size:clamp(2.8rem,4.6vw,4.3rem); color:var(--rose-deep);
+  display:block; line-height:.85; margin:.04em 0 .2em; }
+.hero-body{ font-size:1.05rem; line-height:1.78; color:var(--ink-soft); max-width:440px; font-weight:300; }
+.hero-cta{ display:flex; gap:15px; margin-top:34px; flex-wrap:wrap; }
+.hero-meta{ display:flex; gap:34px; margin-top:46px; align-items:center; }
+.hero-meta .n{ font-family:var(--serif); font-size:1.8rem; line-height:1; }
+.hero-meta .l{ font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); margin-top:6px; }
+.hero-meta .vr{ width:1px; height:42px; background:var(--line); }
+
+.hero-art{ position:relative; height:600px; }
+.ha-main{ position:absolute; right:0; top:0; width:78%; height:100%; border-radius:var(--r-xl);
+  overflow:hidden; box-shadow:var(--shadow-float); border:8px solid #fff; transform:rotate(1.8deg);
+  animation:floaty 8s var(--ease) infinite; }
+.ha-main img{ width:100%; height:100%; object-fit:cover; }
+.ha-sub{ position:absolute; left:0; bottom:44px; width:46%; height:300px; border-radius:var(--r-lg);
+  overflow:hidden; box-shadow:var(--shadow-float); border:7px solid #fff; transform:rotate(-3deg); z-index:3;
+  animation:floaty 8s var(--ease) 1s infinite; }
+.ha-sub img{ width:100%; height:100%; object-fit:cover; }
+.ha-card{ position:absolute; right:-12px; bottom:30px; background:var(--paper); border-radius:var(--r-md);
+  padding:14px 16px 15px; box-shadow:var(--shadow-float); width:210px; z-index:5;
+  animation:floaty 8s var(--ease) .5s infinite; }
+.ha-card .t{ font-family:var(--serif); font-size:1rem; }
+.ha-card .r{ display:flex; align-items:center; gap:8px; margin-top:5px; }
+.ha-card .p{ font-size:.84rem; color:var(--rose-text); font-weight:500; }
+.ha-stamp{ position:absolute; left:-16px; bottom:54px; width:104px; height:104px; z-index:6;
+  background:var(--cream); border-radius:50%; box-shadow:var(--shadow-card); animation:spin 26s linear infinite; }
+.ha-stamp text{ font-family:var(--sans); font-size:9.1px; letter-spacing:3px; fill:var(--ink); text-transform:uppercase; }
+.ha-tag{ position:absolute; left:4px; top:-30px; font-family:var(--script); font-size:2.7rem;
+  color:var(--rose-deep); z-index:6; transform:rotate(-6deg); }
+@keyframes floaty{ 0%,100%{ transform:translateY(0) rotate(var(--r,0)); } 50%{ transform:translateY(-14px) rotate(var(--r,0)); } }
+.ha-main{ --r:1.8deg; } .ha-sub{ --r:-3deg; } .ha-card{ --r:0deg; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+/* ===== TRUST STRIP ===== */
+.trust{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--paper); }
+.trust-inner{ max-width:1280px; margin:0 auto; padding:26px 40px; display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+.trust-item{ display:flex; align-items:center; gap:12px; }
+.trust-item svg{ width:26px; height:26px; stroke:var(--rose-deep); fill:none; stroke-width:1.3; }
+.trust-item .ti-t{ font-size:.84rem; font-weight:500; }
+.trust-item .ti-s{ font-size:.72rem; color:var(--ink-faint); margin-top:2px; }
+
+/* ===== COLLECTIONS ===== */
+.coll-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.coll-card{ position:relative; border-radius:var(--r-lg); overflow:hidden; text-decoration:none; color:#fff;
+  box-shadow:var(--shadow-card); aspect-ratio:3/4.1; }
+.coll-card:nth-child(odd){ transform:translateY(-18px); }
+.coll-card:nth-child(even){ transform:translateY(18px); }
+.coll-card img{ width:100%; height:100%; object-fit:cover; transition:transform 1.1s var(--ease); }
+.coll-card:hover img{ transform:scale(1.07); }
+.coll-card::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(31,31,31,.62), rgba(31,31,31,0) 58%); }
+.coll-cap{ position:absolute; left:0; right:0; bottom:0; padding:22px; z-index:2; }
+.coll-cap .cc-n{ font-family:var(--serif); font-size:1.4rem; }
+.coll-cap .cc-c{ font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; opacity:.85; margin-top:4px;
+  display:flex; align-items:center; gap:8px; }
+.coll-cap .cc-c::after{ content:"→"; transition:transform .4s var(--ease); }
+.coll-card:hover .cc-c::after{ transform:translateX(6px); }
+
+/* ===== STORY ===== */
+.story{ background:var(--paper); }
+.story-grid{ display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:64px;
+  max-width:1280px; margin:0 auto; padding:0 40px; }
+.story-img{ position:relative; }
+.story-img .si-main{ border-radius:var(--r-xl); overflow:hidden; box-shadow:var(--shadow-float); border:8px solid #fff; transform:rotate(-1.5deg); }
+.story-img .si-main img{ width:100%; aspect-ratio:4/4.4; object-fit:cover; }
+.story-img .si-badge{ position:absolute; right:-18px; bottom:-18px; background:var(--blush); color:var(--ink);
+  border-radius:50%; width:128px; height:128px; display:grid; place-items:center; text-align:center;
+  box-shadow:var(--shadow-card); font-family:var(--serif); font-size:.92rem; line-height:1.25; padding:10px; }
+.story-txt h2{ font-size:2.7rem; line-height:1.1; margin:.2em 0 .3em; }
+.story-txt h2 .it{ font-style:italic; }
+.story-txt p{ color:var(--ink-soft); font-weight:300; line-height:1.85; margin:0 0 18px; }
+.story-sign{ font-family:var(--script); font-size:2.4rem; color:var(--rose-deep); margin-top:8px; }
+
+/* ===== PERSONALIZE BAND ===== */
+.perso{ background:linear-gradient(135deg, var(--blush), var(--sand)); position:relative; overflow:hidden; }
+.perso-inner{ max-width:1080px; margin:0 auto; padding:84px 40px; text-align:center; position:relative; z-index:2; }
+.perso-inner .kicker{ display:block; margin-bottom:16px; }
+.perso-inner h2{ font-size:clamp(2.2rem,4vw,3.4rem); line-height:1.08; margin:0 0 18px; }
+.perso-inner h2 .it{ font-style:italic; font-weight:400; }
+.perso-inner p{ color:var(--ink-soft); max-width:520px; margin:0 auto 30px; font-weight:300; line-height:1.7; }
+.perso-lotus{ position:absolute; right:-40px; top:-30px; width:220px; opacity:.1; }
+.perso-lotus.l2{ left:-40px; bottom:-50px; top:auto; right:auto; }
+
+/* ===== TESTIMONIALS ===== */
+.testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+.testi-card{ background:var(--paper); border:1px solid var(--line); border-radius:var(--r-lg); padding:32px 30px;
+  box-shadow:var(--shadow-card); }
+.testi-card .tc-mark{ font-family:var(--serif); font-size:3.4rem; line-height:.5; color:var(--rose); height:24px; display:block; }
+.testi-card p{ color:var(--ink-soft); line-height:1.7; font-weight:300; margin:18px 0 22px; font-size:.95rem; }
+.testi-card .tc-who{ display:flex; align-items:center; gap:12px; }
+.testi-card .tc-av{ width:42px; height:42px; border-radius:50%; background:var(--blush); display:grid; place-items:center;
+  font-family:var(--serif); color:var(--ink); }
+.testi-card .tc-n{ font-weight:500; font-size:.9rem; } .testi-card .tc-city{ font-size:.74rem; color:var(--ink-faint); }
+
+/* ===== INSTAGRAM ===== */
+.insta{ background:var(--paper); }
+.insta-grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:12px; }
+.insta-cell{ position:relative; aspect-ratio:1; border-radius:var(--r-sm); overflow:hidden; }
+.insta-cell img{ width:100%; height:100%; object-fit:cover; transition:transform .9s var(--ease); }
+.insta-cell:hover img{ transform:scale(1.1); }
+.insta-cell::after{ content:""; position:absolute; inset:0; background:rgba(31,31,31,.18); opacity:0; transition:.4s; }
+.insta-cell:hover::after{ opacity:1; }
+
+@media (max-width:1000px){
+  .coll-grid{ grid-template-columns:repeat(2,1fr); } .testi-grid{ grid-template-columns:1fr; }
+  .insta-grid{ grid-template-columns:repeat(3,1fr); }
+}
+@media (max-width:760px){
+  .hero-grid{ grid-template-columns:1fr; gap:30px; min-height:0; }
+  .hero-art{ height:440px; } .story-grid{ grid-template-columns:1fr; gap:36px; }
+  .story-img{ order:-1; } .coll-card:nth-child(odd),.coll-card:nth-child(even){ transform:none; }
+}
+</style>
+</head>
+<body>
+<div id="nav-root"></div>
+
+<!-- ===== HERO ===== -->
+<section class="hero grain">
+  <div class="hero-blush"></div>
+  <img class="hero-lotus" src="assets/logo-mark.png" alt="">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <span class="kicker" data-en="Handmade stationery · Made in Algeria">Papeterie artisanale · Fait main en Algérie</span>
+      <h1>Des objets <span class="it" data-en="that">qui</span><span class="hero-script" data-en="feel like you">vous ressemblent</span></h1>
+      <p class="hero-body" data-en="Planners, notebooks and personalized creations drawn by hand — to turn everyday life into a gentle little ritual.">Planners, carnets et créations personnalisées dessinés à la main — pour transformer le quotidien en petit rituel doux.</p>
+      <div class="hero-cta">
+        <a class="btn btn-ink" href="boutique.html" data-en="Discover the collection">Découvrir la collection</a>
+        <a class="btn btn-ghost" href="apropos.html" data-en="Our story">Notre histoire</a>
+      </div>
+      <div class="hero-meta">
+        <div><div class="n">2026</div><div class="l" data-en="Collection">Collection</div></div>
+        <div class="vr"></div>
+        <div><div class="n">100%</div><div class="l" data-en="Handmade">Fait main</div></div>
+        <div class="vr"></div>
+        <div><div class="n">+1.2k</div><div class="l" data-en="Happy clients">Clientes heureuses</div></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <span class="ha-tag">made with love</span>
+      <div class="ha-main"><img src="assets/flatlay-collection.jpg" alt="Collection HaGraph"></div>
+      <div class="ha-sub"><img src="assets/giftbox-simpleyear.jpg" alt="Coffret Simple Year"></div>
+      <svg class="ha-stamp" viewBox="0 0 100 100">
+        <defs><path id="circ" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
+        <text><textPath href="#circ" startOffset="0">· 100% fait main · hagraph creations </textPath></text>
+        <image href="assets/logo-mark.png" x="30" y="34" width="40" height="32"/>
+      </svg>
+      <div class="ha-card">
+        <div class="t">Planner 2026 · Blush</div>
+        <div class="r"><span class="p">1 800 DA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST ===== -->
+<div class="trust">
+  <div class="trust-inner">
+    <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.5-.8z"/></svg><div><div class="ti-t" data-en="100% handmade">100% fait main</div><div class="ti-s" data-en="Dreamed up in our atelier">Imaginé dans notre atelier</div></div></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17.5" cy="17" r="1.6"/></svg><div><div class="ti-t" data-en="Delivery 58 wilayas">Livraison 58 wilayas</div><div class="ti-s" data-en="Across all of Algeria">Partout en Algérie</div></div></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><div><div class="ti-t" data-en="Cash on delivery">Paiement à la livraison</div><div class="ti-s" data-en="CCP & BaridiMob too">CCP & BaridiMob aussi</div></div></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4z"/><path d="M4 9l2-4h12l2 4M12 5v15"/></svg><div><div class="ti-t" data-en="Gift wrapping">Emballage cadeau</div><div class="ti-s" data-en="Wrapped with love">Emballé avec amour</div></div></div>
+  </div>
+</div>
+
+<!-- ===== COLLECTIONS ===== -->
+<section class="sec wrap">
+  <div class="sec-head reveal">
+    <span class="kicker" data-en="Explore">Explorer</span>
+    <h2 data-en="Our little <span class='it'>collections</span>">Nos petites <span class="it">collections</span></h2>
+    <p data-en="From planners to adhkar cards — find the piece that speaks to you.">Du planner aux cartes d'adhkar — trouvez la pièce qui vous parle.</p>
+  </div>
+  <div class="coll-grid">
+    <a class="coll-card reveal" href="boutique.html?cat=planners"><img src="assets/planner-blush.jpg" alt=""><div class="coll-cap"><div class="cc-n">Planners</div><div class="cc-c" data-en="Plan with softness">Planifier en douceur</div></div></a>
+    <a class="coll-card reveal d1" href="boutique.html?cat=carnets"><img src="assets/nb-cherry.jpg" alt=""><div class="coll-cap"><div class="cc-n">Carnets</div><div class="cc-c" data-en="Write it down">Écrire ses pensées</div></div></a>
+    <a class="coll-card reveal d2" href="boutique.html?cat=coffrets"><img src="assets/giftbox-simpleyear.jpg" alt=""><div class="coll-cap"><div class="cc-n">Coffrets</div><div class="cc-c" data-en="To give & receive">À offrir & s'offrir</div></div></a>
+    <a class="coll-card reveal d3" href="boutique.html?cat=adhkar"><img src="assets/adhkar-cards.jpg" alt=""><div class="coll-cap"><div class="cc-n">Adhkar & Duas</div><div class="cc-c">أذكار وأدعية</div></div></a>
+  </div>
+</section>
+
+<!-- ===== BEST SELLERS ===== -->
+<section class="sec wrap" style="padding-top:24px;">
+  <div class="sec-head reveal">
+    <span class="kicker" data-en="Loved by you">Vos coups de cœur</span>
+    <h2 data-en="Best <span class='it'>sellers</span>">Les plus <span class="it">aimés</span></h2>
+    <p data-en="The pieces our clients can't get enough of.">Les pièces dont nos clientes ne se lassent pas.</p>
+  </div>
+  <div class="prod-grid" id="bestsellers"></div>
+  <div style="text-align:center; margin-top:54px;" class="reveal">
+    <a class="btn btn-ghost" href="boutique.html" data-en="See the whole shop">Voir toute la boutique</a>
+  </div>
+</section>
+
+<!-- ===== STORY ===== -->
+<section class="sec story grain">
+  <div class="story-grid">
+    <div class="story-img reveal">
+      <div class="si-main"><img src="assets/flatlay-personalized.jpg" alt="L'atelier HaGraph"></div>
+      <div class="si-badge">Fait<br>main<br>avec ♡</div>
+    </div>
+    <div class="story-txt reveal d1">
+      <span class="kicker" data-en="The atelier">L'atelier</span>
+      <h2 data-en="Each page, <span class='it'>a little story</span>">Chaque page, <span class="it">une petite histoire</span></h2>
+      <p data-en="HaGraph was born from a love of paper, soft colors and small details. Every planner, every notebook is imagined, drawn and assembled by hand — one at a time.">HaGraph est né d'un amour du papier, des couleurs douces et des petits détails. Chaque planner, chaque carnet est imaginé, dessiné et assemblé à la main — un par un.</p>
+      <p data-en="We believe a beautiful object can make an ordinary day a little softer. That's the whole intention behind the brand.">Nous croyons qu'un bel objet peut rendre un jour ordinaire un peu plus doux. C'est toute l'intention derrière la marque.</p>
+      <div class="story-sign">Made with love</div>
+      <div style="margin-top:24px;"><a class="btn btn-ink" href="apropos.html" data-en="Read our story">Lire notre histoire</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PERSONALIZE ===== -->
+<section class="perso grain">
+  <img class="perso-lotus" src="assets/logo-mark.png" alt="">
+  <img class="perso-lotus l2" src="assets/logo-mark.png" alt="">
+  <div class="perso-inner reveal">
+    <span class="kicker" data-en="Custom · Made to order">Personnalisé · Sur mesure</span>
+    <h2 data-en="A planner that bears <span class='it'>your name</span>">Un planner qui porte <span class="it">votre prénom</span></h2>
+    <p data-en="Your colors, your name, your universe — dreamed up just for you. Tell us your story and we'll craft it page by page.">Vos couleurs, votre prénom, votre univers — pensés rien que pour vous. Dites-nous votre histoire, nous la façonnons page après page.</p>
+    <a class="btn btn-ink" href="produit.html?id=planner-perso" data-en="Create mine">Créer le mien</a>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="sec wrap">
+  <div class="sec-head reveal">
+    <span class="kicker" data-en="Kind words">Vos mots doux</span>
+    <h2 data-en="They <span class='it'>love</span> HaGraph">Elles <span class="it">aiment</span> HaGraph</h2>
+  </div>
+  <div class="testi-grid" id="testimonials"></div>
+</section>
+
+<!-- ===== INSTAGRAM ===== -->
+<section class="sec insta grain">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">@hagraph_creations</span>
+      <h2 data-en="Follow the <span class='it'>softness</span>">Suivez la <span class="it">douceur</span></h2>
+      <p data-en="A little corner of pink on your feed.">Un petit coin de rose dans votre feed.</p>
+    </div>
+    <div class="insta-grid reveal" id="insta"></div>
+    <div style="text-align:center; margin-top:42px;" class="reveal">
+      <a class="btn btn-blush" href="https://www.instagram.com/hagraph_creations" target="_blank">Suivre sur Instagram</a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-root"></div>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+  // best sellers
+  const best = ['planner-2026','simple-year','cartes-adhkar','carnet-cerises'].map(getProduct);
+  document.getElementById('bestsellers').innerHTML = best.map(HG.productCard).join('');
+  // hero stars
+  document.querySelector('.ha-card .r').innerHTML = HG.stars(4.9) + document.querySelector('.ha-card .p').outerHTML;
+  // testimonials
+  document.getElementById('testimonials').innerHTML = TESTIMONIALS.slice(0,3).map((t,i)=>`
+    <div class="testi-card reveal ${i===1?'d1':i===2?'d2':''}">
+      <span class="tc-mark">"</span>
+      ${HG.stars(t.rating)}
+      <p>${t.text}</p>
+      <div class="tc-who"><div class="tc-av">${t.name[0]}</div><div><div class="tc-n">${t.name}</div><div class="tc-city">${t.city}</div></div></div>
+    </div>`).join('');
+  // instagram
+  document.getElementById('insta').innerHTML = INSTA.map(src=>`<a class="insta-cell" href="https://www.instagram.com/hagraph_creations" target="_blank"><img src="${src}" alt="" loading="lazy"></a>`).join('');
+  HG.init('accueil');
+</script>
+
+<!-- Tweaks panel -->
+<div id="tweaks-root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accent": ["#c98d96","#fbdfe2","#e7b8be"],
+  "headingFont": "Playfair Display",
+  "corner": 34,
+  "motion": true
+}/*EDITMODE-END*/;
+
+function applyTweaks(t){
+  const root=document.documentElement;
+  if(Array.isArray(t.accent)){ root.style.setProperty('--rose-deep',t.accent[0]); root.style.setProperty('--rose-text',t.accent[0]); root.style.setProperty('--blush',t.accent[1]); if(t.accent[2]) root.style.setProperty('--rose',t.accent[2]); }
+  root.style.setProperty('--serif', (t.headingFont||'Playfair Display')+', Georgia, serif');
+  root.style.setProperty('--r-lg', t.corner+'px');
+  root.style.setProperty('--r-xl', (t.corner*1.35)+'px');
+  root.style.setProperty('--r-md', (t.corner*0.62)+'px');
+  document.body.classList.toggle('no-motion', !t.motion);
+  localStorage.setItem('hagraph_tweaks', JSON.stringify(t));
+}
+
+function TweaksApp(){
+  const { useTweaks, TweaksPanel, TweakSection, TweakColor, TweakRadio, TweakSlider, TweakToggle } = window;
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  React.useEffect(()=>{ applyTweaks(t); }, [t]);
+  return (
+    <TweaksPanel title="Tweaks">
+      <TweakSection label="Couleur" />
+      <TweakColor label="Accent" value={t.accent}
+        options={[["#c98d96","#fbdfe2","#e7b8be"],["#b07ba0","#f1d9ec","#dcb8d4"],["#bd8a63","#f6e3d4","#e7c3a8"],["#7f93c0","#dde6f5","#bcccea"]]}
+        onChange={(v)=>setTweak('accent', v)} />
+      <TweakSection label="Typographie" />
+      <TweakRadio label="Titres" value={t.headingFont}
+        options={["Playfair Display","Cormorant Garamond"]}
+        onChange={(v)=>setTweak('headingFont', v)} />
+      <TweakSection label="Ambiance" />
+      <TweakSlider label="Arrondis" value={t.corner} min={16} max={48} step={1} unit="px"
+        onChange={(v)=>setTweak('corner', v)} />
+      <TweakToggle label="Animations douces" value={t.motion}
+        onChange={(v)=>setTweak('motion', v)} />
+    </TweaksPanel>
+  );
+}
+ReactDOM.createRoot(document.getElementById('tweaks-root')).render(<TweaksApp/>);
+</script>
+</body>
+</html>

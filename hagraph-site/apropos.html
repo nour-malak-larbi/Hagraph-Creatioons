@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notre histoire · HaGraph Creations</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* hero full-bleed */
+.ab-hero{ position:relative; height:74vh; min-height:480px; overflow:hidden; display:grid; place-items:center; text-align:center; color:#fff; }
+.ab-hero img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.ab-hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(31,31,31,.4), rgba(31,31,31,.55)); }
+.ab-hero-c{ position:relative; z-index:2; max-width:680px; padding:0 32px; }
+.ab-hero-c .kicker{ color:var(--blush); }
+.ab-hero-c h1{ font-size:clamp(3rem,6vw,5.4rem); line-height:1; margin:.18em 0 0; font-weight:500; }
+.ab-hero-c .scr{ font-family:var(--script); font-size:clamp(2.6rem,5vw,4rem); color:var(--blush); display:block; margin-top:-.05em; }
+
+/* manifesto */
+.manifesto{ max-width:880px; margin:0 auto; padding:104px 40px; text-align:center; }
+.manifesto p{ font-family:var(--serif); font-size:clamp(1.5rem,2.6vw,2.1rem); line-height:1.5; font-weight:400; color:var(--ink); }
+.manifesto .it{ font-style:italic; color:var(--rose-deep); }
+
+/* editorial blocks */
+.eblock{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; max-width:1200px; margin:0 auto; padding:60px 40px; }
+.eblock.rev .et{ order:2; }
+.eimg{ border-radius:var(--r-xl); overflow:hidden; box-shadow:var(--shadow-float); border:8px solid #fff; }
+.eimg img{ width:100%; aspect-ratio:4/4.2; object-fit:cover; }
+.eimg.rot{ transform:rotate(-1.6deg); } .eimg.rot2{ transform:rotate(1.6deg); }
+.et .kicker{ display:block; margin-bottom:14px; }
+.et h2{ font-size:2.5rem; line-height:1.12; margin:0 0 18px; font-weight:500; }
+.et h2 .it{ font-style:italic; }
+.et p{ color:var(--ink-soft); line-height:1.85; font-weight:300; margin:0 0 16px; }
+
+/* values */
+.values{ background:var(--paper); }
+.values-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:30px; max-width:1100px; margin:0 auto; }
+.value{ text-align:center; padding:20px; }
+.value .vi{ width:62px; height:62px; border-radius:50%; background:var(--blush); display:grid; place-items:center; margin:0 auto 20px; }
+.value .vi svg{ width:26px; height:26px; stroke:var(--ink); fill:none; stroke-width:1.3; }
+.value h3{ font-family:var(--serif); font-size:1.4rem; margin:0 0 10px; font-weight:500; }
+.value p{ color:var(--ink-soft); font-weight:300; line-height:1.7; font-size:.92rem; }
+
+/* identity board */
+.identity{ background:linear-gradient(135deg, var(--blush), var(--sand)); position:relative; overflow:hidden; }
+.id-inner{ max-width:1100px; margin:0 auto; padding:96px 40px; }
+.id-board{ display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:48px; }
+.id-card{ background:var(--cream); border-radius:var(--r-lg); padding:34px; box-shadow:var(--shadow-card); }
+.id-card h4{ font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 22px; font-weight:500; }
+.pal{ display:flex; gap:0; border-radius:16px; overflow:hidden; box-shadow:var(--shadow-card); }
+.pal div{ flex:1; height:88px; display:flex; align-items:flex-end; padding:8px; font-size:.6rem; letter-spacing:.04em; }
+.type-spec{ margin-bottom:22px; } .type-spec:last-child{ margin-bottom:0; }
+.type-spec .tn{ font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:6px; }
+.type-serif{ font-family:var(--serif); font-size:2.1rem; line-height:1; }
+.type-sans{ font-family:var(--sans); font-size:1.1rem; font-weight:300; }
+.type-script{ font-family:var(--script); font-size:2.6rem; color:var(--rose-deep); line-height:.9; }
+.id-logo{ display:grid; place-items:center; }
+.id-logo img{ width:120px; }
+
+/* founder */
+.founder{ max-width:760px; margin:0 auto; padding:100px 40px; text-align:center; }
+.founder p{ font-family:var(--serif); font-style:italic; font-size:1.5rem; line-height:1.6; color:var(--ink); }
+.founder .sign{ font-family:var(--script); font-size:3rem; color:var(--rose-deep); margin-top:20px; }
+.founder .role{ font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); margin-top:4px; }
+
+/* cta band */
+.ab-cta{ background:var(--ink); color:#fff; text-align:center; padding:90px 40px; }
+.ab-cta h2{ font-size:clamp(2rem,4vw,3rem); margin:0 0 14px; font-weight:500; }
+.ab-cta h2 .it{ font-style:italic; color:var(--blush); }
+.ab-cta p{ color:rgba(255,255,255,.78); font-weight:300; margin:0 0 28px; }
+.ab-cta .btn-blush:hover{ background:#fff; }
+
+@media (max-width:900px){ .eblock,.eblock.rev .et{ grid-template-columns:1fr; gap:30px; order:0; }
+  .values-grid{ grid-template-columns:1fr; } .id-board{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="nav-root"></div>
+
+<section class="ab-hero">
+  <img src="assets/flatlay-collection.jpg" alt="">
+  <div class="ab-hero-c">
+    <span class="kicker" data-en="Our story">Notre histoire</span>
+    <h1 data-en="A handmade">Un atelier</h1>
+    <span class="scr" data-en="little atelier">fait main</span>
+  </div>
+</section>
+
+<section class="manifesto reveal">
+  <p data-en="At HaGraph, we believe a beautiful object can make an ordinary day a little <span class='it'>softer</span>. So we draw, cut, fold and assemble — one page, one notebook, one little gift at a time.">Chez HaGraph, nous croyons qu'un bel objet peut rendre un jour ordinaire un peu plus <span class="it">doux</span>. Alors nous dessinons, découpons, plions et assemblons — une page, un carnet, un petit cadeau à la fois.</p>
+</section>
+
+<section class="eblock">
+  <div class="eimg rot reveal"><img src="assets/flatlay-personalized.jpg" alt=""></div>
+  <div class="et reveal d1">
+    <span class="kicker" data-en="The beginning">Le commencement</span>
+    <h2 data-en="Born from a love of <span class='it'>paper</span>">Né d'un amour du <span class="it">papier</span></h2>
+    <p data-en="HaGraph started as a small passion for stationery, soft palettes and tiny details — bows, daisies, gingham, a handwritten word. What began on a desk became a little atelier shipping softness across Algeria.">HaGraph est née d'une petite passion pour la papeterie, les palettes douces et les détails minuscules — un nœud, une marguerite, un carreau de gingham, un mot manuscrit. Ce qui a commencé sur un bureau est devenu un petit atelier qui expédie de la douceur partout en Algérie.</p>
+    <p data-en="Every piece is imagined here, with intention and a lot of love.">Chaque pièce est imaginée ici, avec intention et beaucoup d'amour.</p>
+  </div>
+</section>
+
+<section class="eblock rev">
+  <div class="et reveal">
+    <span class="kicker" data-en="Truly handmade">Fait main, vraiment</span>
+    <h2 data-en="Slow, careful, <span class='it'>intentional</span>">Lent, soigné, <span class="it">intentionnel</span></h2>
+    <p data-en="We don't mass-produce. Each planner is bound by hand, each card illustrated, each box wrapped like a gift. It takes longer — and that's exactly the point.">Nous ne produisons pas en masse. Chaque planner est relié à la main, chaque carte illustrée, chaque boîte emballée comme un cadeau. Cela prend plus de temps — et c'est tout l'intérêt.</p>
+    <p data-en="The little imperfections? They're the signature of something made by a person, for a person.">Les petites imperfections ? Elles sont la signature de quelque chose fait par une personne, pour une personne.</p>
+  </div>
+  <div class="eimg rot2 reveal d1"><img src="assets/grid-notebooks.jpg" alt=""></div>
+</section>
+
+<section class="sec values grain">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" data-en="What we believe">Ce qui nous tient à cœur</span>
+      <h2 data-en="Our little <span class='it'>values</span>">Nos petites <span class="it">valeurs</span></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value reveal"><div class="vi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9C1 8.5 2.7 5 6 5c2 0 3.2 1.2 4 2.4C10.8 6.2 12 5 14 5c3.3 0 5 3.5 3.3 7-2.3 4.5-9.3 9-9.3 9z"/></svg></div><h3 data-en="Softness">Douceur</h3><p data-en="Calm palettes, gentle words, and details that make you smile.">Des palettes calmes, des mots tendres, des détails qui font sourire.</p></div>
+      <div class="value reveal d1"><div class="vi"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.5-.8z"/></svg></div><h3 data-en="Handmade">Fait main</h3><p data-en="Imagined, drawn and assembled one piece at a time, with care.">Imaginé, dessiné et assemblé une pièce à la fois, avec soin.</p></div>
+      <div class="value reveal d2"><div class="vi"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20" /><circle cx="12" cy="12" r="9"/></svg></div><h3 data-en="Made for you">Sur mesure</h3><p data-en="Your name, your colors, your universe — creations as unique as you.">Votre prénom, vos couleurs, votre univers — des créations aussi uniques que vous.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="identity grain">
+  <div class="id-inner">
+    <div class="sec-head reveal">
+      <span class="kicker" data-en="Visual identity">Identité visuelle</span>
+      <h2 data-en="Our little <span class='it'>universe</span>">Notre petit <span class="it">univers</span></h2>
+    </div>
+    <div class="id-board">
+      <div class="id-card reveal">
+        <h4 data-en="Palette">Palette</h4>
+        <div class="pal">
+          <div style="background:#fbdfe2;color:#1f1f1f">Blush</div>
+          <div style="background:#fffaf8;color:#9a8f8b">Crème</div>
+          <div style="background:#f3ebe7;color:#9a8f8b">Sable</div>
+          <div style="background:#e7b8be;color:#1f1f1f">Rose</div>
+          <div style="background:#1f1f1f;color:#fff">Encre</div>
+        </div>
+      </div>
+      <div class="id-card reveal d1">
+        <h4 data-en="Typography">Typographie</h4>
+        <div class="type-spec"><div class="tn">Playfair Display · Titres</div><div class="type-serif">Aa — Douceur</div></div>
+        <div class="type-spec"><div class="tn">Poppins · Texte</div><div class="type-sans">Abcdefg 0123 — légèreté</div></div>
+        <div class="type-spec"><div class="tn">Allura · Accents</div><div class="type-script">made with love</div></div>
+      </div>
+      <div class="id-card reveal d2 id-logo"><img src="assets/logo-mark.png" alt="HaGraph"></div>
+      <div class="id-card reveal d3" style="display:grid;place-items:center;text-align:center">
+        <div><div class="type-script" style="font-size:3rem">HaGraph</div><div style="font-family:var(--sans);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-faint);margin-top:8px">Creations</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="founder reveal">
+  <p data-en="&ldquo;I wanted to create the kind of objects I'd love to receive — a little soft, a little personal, made to be kept.&rdquo;">«&nbsp;Je voulais créer le genre d'objets que j'aimerais recevoir — un peu doux, un peu personnels, faits pour être gardés.&nbsp;»</p>
+  <div class="sign">HaGraph</div>
+  <div class="role" data-en="Founder · Atelier HaGraph">Fondatrice · Atelier HaGraph</div>
+</section>
+
+<section class="ab-cta">
+  <h2 data-en="Find your little <span class='it'>softness</span>">Trouvez votre petite <span class="it">douceur</span></h2>
+  <p data-en="Browse the collection or design a piece that's entirely yours.">Parcourez la collection ou imaginez une pièce entièrement vôtre.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+    <a class="btn btn-blush" href="boutique.html" data-en="Visit the shop">Visiter la boutique</a>
+    <a class="btn btn-ghost" href="produit.html?id=planner-perso" style="color:#fff;border-color:rgba(255,255,255,.6)" data-en="Personalize">Personnaliser</a>
+  </div>
+</section>
+
+<div id="footer-root"></div>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>HG.init('apropos');</script>
+</body>
+</html>
